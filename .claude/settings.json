@@ -1,0 +1,129 @@
+{
+  "model": "anthropic/nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/c/Users/DARSH SUKRIT G/.claude/skills/gstack/hosts/claude/hooks/timeline-stop-hook\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "modelSettings": {
+    "anthropic/nvidia_nim/nvidia/nemotron-3-super-120b-a12b": {
+      "effortLevel": "medium"
+    },
+    "anthropic/nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b": {
+      "effortLevel": "high"
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "skills": {
+    "enabled": true,
+    "globalSkillsPath": "/c/Users/DARSH SUKRIT G/.claude/skills",
+    "activeSkills": [
+      "gstack",
+      "browse",
+      "review",
+      "qa",
+      "qa-only",
+      "test-audit",
+      "codex",
+      "investigate",
+      "careful",
+      "plan-eng-review",
+      "plan-design-review",
+      "plan-ceo-review",
+      "design-review",
+      "design-consultation",
+      "document-generate",
+      "document-release",
+      "ship",
+      "land-and-deploy",
+      "canary",
+      "benchmark",
+      "retro",
+      "spec",
+      "eval-plan",
+      "autoplan",
+      "pair-agent",
+      "context-save",
+      "context-restore",
+      "freeze",
+      "unfreeze",
+      "guard",
+      "security-review",
+      "code-review",
+      "simplify",
+      "deslop-shared-libs",
+      "diagram",
+      "dataviz",
+      "artifact-design",
+      "artifact-diagramming",
+      "update-config",
+      "keybindings-help",
+      "workflow-authoring",
+      "run",
+      "plugin-authoring",
+      "init",
+      "learn",
+      "make-pdf",
+      "office-hours",
+      "open-gstack-browser",
+      "setup-browser-cookies",
+      "setup-deploy",
+      "setup-gbrain",
+      "sync-gbrain",
+      "cso",
+      "graphify",
+      "gstack-upgrade",
+      "benchmark-models",
+      "connect-chrome",
+      "ios-clean",
+      "ios-design-review",
+      "ios-fix",
+      "ios-qa",
+      "ios-sync",
+      "landing-report",
+      "devex-review",
+      "plan-devex-review",
+      "plan-tune",
+      "skillify",
+      "spec",
+      "scrape"
+    ],
+    "autoInvoke": true,
+    "skillPrefix": "gstack-"
+  },
+  "autoMode": {
+    "environment": [
+      "### Project: BizPilot AI",
+      "**Repository**: /c/Users/DARSH SUKRIT G/Desktop/bizpilot-ai",
+      "**Phase**: Phase 1A - Core backend implemented and locally tested",
+      "**Authorization**: October 24, 2026 - Explicit owner authorization",
+      "**Scope**: 16 core entities, backend operations, tenant isolation, RLS, command functions, financial integrity, idempotency, local tests",
+      "**Excluded**: AI/RAG, documents, memory, dashboards/UI, external provisioning, production access, deployment, Git initialization",
+      "**Open Gates**: O-02, O-04, O-05, O-07, O-08",
+      "**Trusted repo**: This project directory and its configured remotes",
+      "**Primary use**: Software development - modular monolith SaaS",
+      "**Stack**: Next.js App Router, React/TypeScript, Supabase Auth/PostgreSQL/RLS, Zod, pgvector",
+      "**Test commands**: pnpm run typecheck, pnpm run lint, pnpm test, pnpm run test:database, pnpm build, pnpm run test:smoke",
+      "**Documentation**: See docs/ for 20 Markdown files including DECISIONS.md, PHASE_1A_IMPLEMENTATION_REPORT.md, PHASE_1A_GAP_CLOSURE_REPORT.md"
+    ]
+  }
+}

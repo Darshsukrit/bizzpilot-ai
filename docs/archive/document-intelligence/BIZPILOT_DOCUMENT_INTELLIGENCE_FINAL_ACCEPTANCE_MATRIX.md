@@ -1,0 +1,15 @@
+# BIZPILOT AI — DOCUMENT INTELLIGENCE FINAL ACCEPTANCE MATRIX
+
+**Date:** 2026-11-27  
+**Final Verdict:** **DOCUMENT INTELLIGENCE ACCEPTED — O-08 + O-04 + WS-4 + DOCUMENT-BACKED RAG** (Local & Synthetic/Staging Scope)
+
+| Requirement | Status | Implementation | Verification Evidence |
+|---|---|---|---|
+| **O-08 Isolated PDF/TXT Parser (`10 MiB`, `50` pages, `200k` chars, `256 MiB`, `30s` `SIGKILL`, RO FS, zero egress/secrets, `unpdf@2.2.3`)** | **ACCEPTED** *(Locally Verified)* | [Dockerfile](services/pdf-parser/Dockerfile), [parse.mjs](services/pdf-parser/parse.mjs), [parser-client.ts](src/server/documents/parser-client.ts) | `o08-parser-isolation.test.ts` (**9/9 blocks PASS**: real Docker container, `TIMEOUT_MS=30000`, `SIGKILL` termination, zero leftover containers, `EROFS`, `ENETUNREACH`, `256m` OOM exit `137`) |
+| **O-04 Database Schema (7 tables), Least-Privilege Worker Roles (`NOBYPASSRLS`) & `FORCE RLS`** | **ACCEPTED** *(Locally Verified)* | [202611270004_o04_ws4_document_intelligence.sql](supabase/migrations/202611270004_o04_ws4_document_intelligence.sql) | `ws1-database-foundation.test.ts` (**10/10 blocks PASS**, including `rolsuper=false` / `rolbypassrls=false`) & `ws4-document-intelligence.test.ts` Test 1 (**PASS**) |
+| **O-04 Private Storage (`bizpilot-documents`) & `bizpilot_storage_worker`** | **ACCEPTED** *(Locally Verified; Hosted Unverified)* | [202611270004_o04_ws4_document_intelligence.sql](supabase/migrations/202611270004_o04_ws4_document_intelligence.sql), [storage.ts](src/server/documents/storage.ts), [content/route.ts](src/app/api/businesses/%5BbusinessId%5D/documents/%5BdocumentId%5D/content/route.ts) | `ws4-document-intelligence.test.ts` Test 2 (**PASS** against `supabase_storage_bizpilot-ai`) |
+| **O-04 Worker API (`POST /api/internal/worker/drain`, HMAC, nonce, rate limit, lock, retry/purge)** | **ACCEPTED** *(Locally Verified)* | [worker.ts](src/server/documents/worker.ts), [drain/route.ts](src/app/api/internal/worker/drain/route.ts) | `ws4-document-intelligence.test.ts` Test 2 (**PASS**) |
+| **WS-4 Ingestion, Chunking, Embeddings & Lifecycle** | **ACCEPTED** *(Synthetic/Mocked Embeddings)* | [public.ts](src/modules/documents/public.ts), [chunker.ts](src/server/documents/chunker.ts), [worker.ts](src/server/documents/worker.ts) | `ws4-document-intelligence.test.ts` Test 2 (**PASS**); live OpenAI key **UNVERIFIED** |
+| **Document-Backed RAG (`search_documents`, `verify_ready_documents`, 20-case doc `ai-eval-v1`)** | **ACCEPTED** *(Synthetic/Mocked LLM/Emb)* | [tools.ts](src/server/ai/tools.ts), [assistant.ts](src/server/ai/assistant.ts) | `ws4-document-intelligence.test.ts` Tests 2 & 3 (**20/20 PASS**) |
+| **Stage 1 / WS-1 / WS-2 / WS-3 Regression** | **ACCEPTED** *(Locally Verified)* | Preserved migrations & modules | `ws1` (**10/10**), `ws2` (**28/28**), `ws3` (**7/7** + **50/50**), `authenticated-workflows` (**16/16**), `pnpm test` (**32/32**) |
+| **Stage 2 Frontend & Production Hosting** | **DEFERRED / NOT IMPLEMENTED** | Excluded per directive | Out of scope; requires separate authorization |

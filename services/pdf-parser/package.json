@@ -1,0 +1,9 @@
+{
+  "name": "bizpilot-pdf-parser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "unpdf": "2.2.3"
+  }
+}
